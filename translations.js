@@ -834,3 +834,9 @@ Object.assign(window.siteTranslations.ar, {
   "halaF2": "قانون الشركات والأعمال",
   "halaF3": "المعاملات العابرة للحدود – لبنان والمنطقة العربية"
 });
+
+Object.assign(window.siteTranslations.ar, {"halaBio":"محامية مسجّلة في نقابة المحامين في بيروت منذ عام 1999، تتولى الملفات القانونية للمكتب في جنوب لبنان، وتقدّم المشورة القانونية للأفراد والشركات في مجال العقود المدنية والتجارية.","halaBio2":"يمتد نطاق عملها إلى منطقة الشرق الأوسط وشمال أفريقيا، ولا سيما دبي والمملكة العربية السعودية، حيث تساعد عملاءها في صياغة العقود ومراجعتها والتفاوض بشأنها، وتقديم المشورة في شؤون الشركات والجوانب القانونية للعلاقات التجارية العابرة للحدود."});
+
+Object.assign(window.siteTranslations.en, {"halaBio":"Hala El Dali has been a member of the Beirut Bar Association since 1999. She handles the firm's legal matters in Southern Lebanon, advising individuals and businesses on civil and commercial contracts."});
+
+Object.assign(window.siteTranslations.fr, {"halaBio":"Hala El Dali est inscrite au Barreau de Beyrouth depuis 1999. Elle prend en charge les dossiers du cabinet au Sud-Liban et conseille les particuliers et les entreprises en matière de contrats civils et commerciaux."});
