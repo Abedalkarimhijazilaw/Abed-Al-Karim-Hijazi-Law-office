@@ -800,3 +800,37 @@ Object.assign(window.siteTranslations.ar, {
   husseinDegree2: "ماستر 1 في القانون الخاص المقارن اللبناني والفرنسي",
   husseinDegree3: "إجازة في الحقوق – القانون الخاص المقارن اللبناني والفرنسي"
 });
+
+Object.assign(window.siteTranslations.en, {
+  "halaName": "Hala El Dali",
+  "halaRole": "Attorney at Law",
+  "halaSince": "Practising since 1999",
+  "halaBio": "Hala El Dali has been practising law since 1999. She handles the firm's legal matters in Southern Lebanon, advising individuals and businesses on civil and commercial contracts and corporate matters.",
+  "halaBio2": "Her practice extends across the MENA region, with a particular focus on Dubai and Saudi Arabia. She assists clients with the drafting, review and negotiation of contracts, corporate advisory and the legal aspects of cross-border business relationships.",
+  "halaFocus": "Areas of Focus",
+  "halaF1": "Civil and Commercial Contracts",
+  "halaF2": "Corporate and Business Law",
+  "halaF3": "Cross-Border Matters – Lebanon and MENA"
+});
+Object.assign(window.siteTranslations.fr, {
+  "halaName": "Hala El Dali",
+  "halaRole": "Avocate",
+  "halaSince": "Exerce depuis 1999",
+  "halaBio": "Hala El Dali exerce la profession d’avocat depuis 1999. Elle prend en charge les dossiers du cabinet au Sud-Liban et conseille les particuliers et les entreprises en matière de contrats civils et commerciaux et de droit des sociétés.",
+  "halaBio2": "Son activité s’étend à la région MENA, notamment à Dubaï et en Arabie saoudite. Elle accompagne ses clients dans la rédaction, la révision et la négociation de contrats, le conseil en droit des sociétés et les aspects juridiques des relations d’affaires transfrontalières.",
+  "halaFocus": "Domaines d’intervention",
+  "halaF1": "Contrats civils et commerciaux",
+  "halaF2": "Droit des sociétés et des affaires",
+  "halaF3": "Dossiers transfrontaliers – Liban et région MENA"
+});
+Object.assign(window.siteTranslations.ar, {
+  "halaName": "هالة الدالي",
+  "halaRole": "محامية",
+  "halaSince": "تمارس المحاماة منذ عام 1999",
+  "halaBio": "تمارس هالة الدالي مهنة المحاماة منذ عام 1999، وتتولى الملفات القانونية للمكتب في جنوب لبنان، وتقدم المشورة للأفراد والشركات في مجال العقود المدنية والتجارية وقانون الشركات.",
+  "halaBio2": "يمتد نطاق عملها إلى منطقة الشرق الأوسط وشمال أفريقيا، ولا سيما دبي والمملكة العربية السعودية. وتساعد عملاءها في صياغة العقود ومراجعتها والتفاوض بشأنها، وتقديم المشورة في شؤون الشركات والجوانب القانونية للعلاقات التجارية العابرة للحدود.",
+  "halaFocus": "مجالات الاختصاص",
+  "halaF1": "العقود المدنية والتجارية",
+  "halaF2": "قانون الشركات والأعمال",
+  "halaF3": "المعاملات العابرة للحدود – لبنان والمنطقة العربية"
+});
