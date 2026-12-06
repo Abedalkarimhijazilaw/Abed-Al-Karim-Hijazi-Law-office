@@ -29,3 +29,6 @@ a > span[aria-hidden="true"],
 .footer-social > span:last-child {
   display: none !important;
 }
+
+/* Main navigation: remove decorative item numbers on every page. */
+.menu-layout nav .menu-number { display: none !important; }
