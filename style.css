@@ -33,12 +33,36 @@ a > span[aria-hidden="true"],
 /* Main navigation: remove decorative item numbers on every page. */
 .menu-layout nav .menu-number { display: none !important; }
 
-/* Sector listings without numbered columns */
-.sector-list > a { grid-template-columns: minmax(0,1.05fr) minmax(0,1fr) !important; }
-.sector-list > a > h3 { grid-column:1; grid-row:1; }
-.sector-list > a > p { grid-column:2; grid-row:1; }
-@media (max-width:900px) {
-  .sector-list > a { grid-template-columns:minmax(0,1fr) !important; }
-  .sector-list > a > h3 { grid-column:1; grid-row:1; }
-  .sector-list > a > p { grid-column:1; grid-row:2; }
+/* Sectors listing: two stable columns, without decorative numbers. */
+.sector-list > a {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  gap:clamp(24px, 5vw, 78px) !important;
+}
+.sector-list > a > .item-number,
+.sector-list > a > .row-arrow { display:none !important; }
+.sector-list > a > h3 {
+  flex:0 0 46% !important;
+  width:46% !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+.sector-list > a > p {
+  flex:1 1 0% !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+@media (max-width:700px) {
+  .sector-list > a {
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:10px !important;
+  }
+  .sector-list > a > h3,
+  .sector-list > a > p {
+    flex:initial !important;
+    width:100% !important;
+  }
 }
