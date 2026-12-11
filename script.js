@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const dictionaries = window.siteTranslations;
-  const localized = new Set(["/","/practice-areas/","/contact/","/civil-law/","/criminal-law/","/commercial-litigation/","/corporate-law/","/contract-drafting/","/dispute-resolution/","/real-estate-law/","/family-law/","/buying-property-lebanon-abroad/","/unpaid-invoices-lebanon/"]);
+  const localized = new Set(["/","/practice-areas/","/contact/","/civil-law/","/criminal-law/","/commercial-litigation/","/corporate-law/","/contract-drafting/","/dispute-resolution/","/real-estate-law/","/family-law/"]);
   const languageButtons = document.querySelectorAll('[data-lang]');
   const dialog = document.querySelector('#site-menu');
   const menuButton = document.querySelector('.menu-toggle');
