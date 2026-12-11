@@ -20,9 +20,13 @@
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
     const title = dictionaries[lang][document.body.dataset.titleKey];
-    document.title = title + ' | ' + dictionaries[lang].pageSuffix;
+    // Preserve the page-specific English SEO title while keeping FR/AR translations.
+    document.title = (lang === 'en' && document.body.dataset.seoTitle)
+      || (title + ' | ' + dictionaries[lang].pageSuffix);
     const description = document.querySelector('meta[name="description"]');
-    description.content = dictionaries[lang][document.body.dataset.descriptionKey];
+    description.content = (lang === 'en' && document.body.dataset.seoDescription)
+      || dictionaries[lang][document.body.dataset.descriptionKey]
+      || description.content;
     try { localStorage.setItem('preferredLanguage',lang); } catch (_) {}
   }
   languageButtons.forEach(button => button.addEventListener('click', () => changeLanguage(button.dataset.lang)));
