@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const dictionaries = window.siteTranslations;
+  const localized = new Set(["/","/practice-areas/","/contact/","/civil-law/","/criminal-law/","/commercial-litigation/","/corporate-law/","/contract-drafting/","/dispute-resolution/","/real-estate-law/","/family-law/","/buying-property-lebanon-abroad/","/unpaid-invoices-lebanon/"]);
   const languageButtons = document.querySelectorAll('[data-lang]');
   const dialog = document.querySelector('#site-menu');
   const menuButton = document.querySelector('.menu-toggle');
@@ -8,6 +9,13 @@
   const header = document.querySelector('.site-header');
   function changeLanguage(code) {
     const lang = dictionaries[code] ? code : 'en';
+    if (!document.body.dataset.staticLang) {
+      document.querySelectorAll('a[href]').forEach(a => {
+        if (a.origin !== location.origin || a.hash) return;
+        const path = a.pathname.replace(/^\/(ar|fr)\//, '/');
+        if (localized.has(path)) a.pathname = (lang === 'en' ? '' : '/' + lang) + path;
+      });
+    }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     menuButton.setAttribute('aria-label', dictionaries[lang].menu);
@@ -21,10 +29,10 @@
     });
     const title = dictionaries[lang][document.body.dataset.titleKey];
     // Preserve the page-specific English SEO title while keeping FR/AR translations.
-    document.title = (lang === 'en' && document.body.dataset.seoTitle)
+    document.title = ((lang === 'en' || document.body.dataset.staticLang || !title) && document.body.dataset.seoTitle)
       || (title + ' | ' + dictionaries[lang].pageSuffix);
     const description = document.querySelector('meta[name="description"]');
-    description.content = (lang === 'en' && document.body.dataset.seoDescription)
+    description.content = ((lang === 'en' || document.body.dataset.staticLang) && document.body.dataset.seoDescription)
       || dictionaries[lang][document.body.dataset.descriptionKey]
       || description.content;
     try { localStorage.setItem('preferredLanguage',lang); } catch (_) {}
@@ -51,7 +59,7 @@
   document.querySelector('#current-year').textContent = new Date().getFullYear();
   let saved;
   try { saved = localStorage.getItem('preferredLanguage'); } catch (_) {}
-  changeLanguage(saved || 'en');
+  changeLanguage(document.body.dataset.staticLang || saved || 'en');
 })();
 // Remove decorative arrows throughout the website.
 function removeArrows() {
@@ -105,3 +113,11 @@ if (document.readyState === "loading") {
     addWhatsApp();
   }
 })();
+
+// Aggregate contact intent only. No link targets, form values or identifiers.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  const method = link.protocol === 'tel:' ? 'phone' : link.protocol === 'mailto:' ? 'email' : link.hostname === 'wa.me' ? 'whatsapp' : null;
+  if (method) (window.dataLayer = window.dataLayer || []).push({event:'contact_click',method,language:document.documentElement.lang});
+});

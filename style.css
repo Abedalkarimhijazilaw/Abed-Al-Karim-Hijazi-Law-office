@@ -66,3 +66,8 @@ a > span[aria-hidden="true"],
     width:100% !important;
   }
 }
+
+.languages a{color:inherit;font-size:10px;opacity:.65;padding:8px 0;text-decoration:none}
+.languages a.active{opacity:1;border-bottom:1px solid var(--gold)}
+.page-intro h1,.prose a,.prose h2,.contact-layout a{overflow-wrap:anywhere}
+@media(max-width:640px){.languages a{font-size:9px}}
