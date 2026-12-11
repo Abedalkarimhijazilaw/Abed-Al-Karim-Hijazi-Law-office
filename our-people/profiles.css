@@ -1,0 +1,12 @@
+.team-panel+.team-panel{border-top:1px solid #e5e1d9}
+.team-panel .portrait img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center top;max-width:480px;max-height:none}
+.team-panel .portrait a{display:block}
+.team-panel .prose{min-width:0}
+.team-panel .prose h3{margin:2rem 0 .75rem;font-size:1.35rem}
+.team-panel .prose ul{padding-inline-start:1.2rem;line-height:1.75}
+.team-panel .prose li a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.team-panel .prose a:hover{opacity:.75}
+.team-panel .team-actions{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:1.5rem}
+.team-role{color:#795e2b;font-size:.88rem;letter-spacing:.1em;margin-top:1.2rem}
+html[lang=ar] .team-role{letter-spacing:normal;font-size:1.1rem}
+@media(max-width:800px){.team-panel .portrait img{margin-inline:auto;max-width:360px}}
